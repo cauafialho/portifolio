@@ -123,7 +123,7 @@ return () => observer.disconnect();
 
 return (
     <>
-        <div className={`bg-neutral-900  text-justify text-sm transition-all duration-600 -translate-y-30 ${visivel ? "opacity-100" : "opacity-0 -translate-x-20"}`} ref={ref}>
+        <div id="projetos" className={`bg-neutral-900  text-justify text-sm transition-all duration-600 -translate-y-30 ${visivel ? "opacity-100" : "opacity-0 -translate-x-20"}`} ref={ref}>
             <h1 className="text-5xl oswald text-center underline decoration-green-600 underline-offset-8">Projetos</h1>
             <br />
 
@@ -138,9 +138,9 @@ return (
                 <br />
             </div>
             <br />
-            <div className="w-full h-120 border-2 border-[#e0e0e0] rounded-2xl p-3 gap-1  flex flex-wrap ">
+            <div className="w-full h-120 max-md:h-min  border-2 border-[#e0e0e0] rounded-2xl p-3 gap-1 gap-y-4   flex flex-wrap ">
                 {projetos.map((projeto, index) => (
-                    <div onClick={() => { setProjetoOpen(projeto)}} key={index} className="w-50 h-min max-sm:w-[48%] flex flex-col gap-2 border border-[#e0e0e0] rounded-2xl transition-all duration-300 hover:-translate-y-4 z-99">
+                    <div onClick={() => { setProjetoOpen(projeto)}} key={index} className="w-50 h-min   max-sm:w-[48%]  flex flex-col border border-[#e0e0e0] rounded-2xl transition-all duration-300 hover:-translate-y-4 z-99">
                         <div className="  h-max aspect-video  object-cover rounded-2xl"><img className="w-full h-full rounded-2xl" src={projeto.img} alt="" /></div>
                         <div className="p-2"><h2 className="md:text-2xl oswald text-center">{projeto.nome}</h2></div>
                     </div>

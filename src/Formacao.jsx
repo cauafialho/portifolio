@@ -23,7 +23,7 @@ export default function Links(){
     let [lb0, setLb0] = useState("bg-right-bottom");
     let [lb1, setLb1] = useState("bg-left-bottom");
     return(
-        <div className="w-full  flex flex-col text-center  justify-center -translate-y-20 ">
+        <div className="w-full  flex flex-col text-center  justify-center -translate-y-20 " id="formacao">
             <h1 className="text-5xl oswald underline decoration-green-600">Formação</h1>
             <br />
             <div className=" sm:-mx-10 flex justify-center items-center max-md:h-50      " style={{backgroundImage: `url(${fundo})`}}>

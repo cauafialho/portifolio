@@ -5,7 +5,7 @@ import curriculopng from "./assets/curriculo.png";
 
 export default function Curriculo() {
     return (
-        <div className="w-full  flex flex-col text-center  justify-center -translate-y-20 ">
+        <div className="w-full  flex flex-col text-center  justify-center -translate-y-20 " id="curriculo">
             <h1 className="text-5xl oswald underline decoration-green-600 mb-10">Curriculo</h1>
 
             <div className="h-150 max-md:h-70 w-full md:bg-contain  bg-cover bg-no-repeat  " style={{backgroundImage: `url(${fundo})`, }} >

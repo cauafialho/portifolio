@@ -1,8 +1,8 @@
 
-import { Home, UserRound, Folder, BrainCircuit, ChevronLeft, X } from 'lucide-react';
+import { Home, UserRound, Folder, BrainCircuit, ChevronLeft, X, GraduationCap } from 'lucide-react';
 
 import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 
 import TiltedCard from './tiltedCard/TiltedCard.jsx';
 import Projetos from './Projetos.jsx';
@@ -16,17 +16,38 @@ function App() {
   const [projetoClose, setProjetoClose] = useState(false);
   const [projetoOpen, setProjetoOpen] = useState(null);
 
+  //variaveis para o scroll
+  const [view, setView] = useState(false);
+  const [previosScroll, setPreviosScroll] = useState(0);
+  const [scroll, setScroll] = useState(0);
+
   useEffect(() => {
-    if(projetoOpen != null){
+    addEventListener("scroll", () => {
+      setScroll(window.scrollY);
+      
+
+      if (scroll >= previosScroll) {
+        setView(false);
+      } else {
+        setView(true);
+      }
+
+      setPreviosScroll(scroll);
+
+    });
+  });
+
+  useEffect(() => {
+    if (projetoOpen != null) {
       setProjetoClose(true);
     } else {
       setProjetoClose(false);
     }
-  },[projetoOpen]);
+  }, [projetoOpen]);
 
   useEffect(() => {
     const handleesc = (event) => {
-      if(event.key === 'Escape'){
+      if (event.key === 'Escape') {
         setProjetoOpen(null);
       }
     }
@@ -46,16 +67,16 @@ function App() {
     <main className={`bg-contain bg-no-repeat w-full h-full flex transition-all duration-300`} style={{ backgroundImage: "url('https://res.cloudinary.com/drfspq8k5/image/upload/v1775339376/bg_portifolio_ry9l7h.png')" }}>
       <Aprojeto projetoClose={projetoClose} setProjetoOpen={setProjetoOpen} projetoOpen={projetoOpen} />
 
-      <div onClick={() => { setProjetoOpen(null)}} className={`md:w-15 md:h-15 w-10 h-10 bg-[#ffffff] rounded-full top-22 right-10 max-md:right-1  fixed z-22 text-neutral-800 justify-center items-center font-bold border-4 border-neutral-900 transition-all duration-300 ${projetoOpen != null ? 'flex ' : ' translate-x-[-100vw]'}`} >
-        <X  width={50} height={50} className="cursor-pointer  " />
+      <div onClick={() => { setProjetoOpen(null) }} className={`md:w-15 md:h-15 w-10 h-10 bg-[#ffffff] rounded-full top-22 right-10 max-md:right-1  fixed z-22 text-neutral-800 justify-center items-center font-bold border-4 border-neutral-900 transition-all duration-300 ${projetoOpen != null ? 'flex ' : ' translate-x-[-100vw]'}`} >
+        <X width={50} height={50} className="cursor-pointer  " />
       </div>
 
-      <div className='fixed w-full z-10'>
-        <nav className="text-white flex list-none justify-around w-full h-20 p-3 bg-linear-to-r from-emerald-600/50 via-green-500/50 to-lime-700/50 ">
-          <li className='li'> <Home className='li-text' /> <a className='li-text max-md:hidden' href="">Inicio</a></li>
-          <li className='li'>  <BrainCircuit className='li-text' absoluteStrokeWidth /> <a className='li-text max-md:hidden' href="">Habilidades</a></li>
-          <li className='li'> <Folder className='li-text' absoluteStrokeWidth /> <a className='li-text max-md:hidden' href="">Projetos</a></li>
-          <li className='li'><UserRound className='li-text' absoluteStrokeWidth /> <a className='li-text max-md:hidden' href="">Sobre Mim</a></li>
+      <div className={`fixed w-full z-10 ${view ? '' : '-translate-y-full'} transition-all duration-300`}>
+        <nav className={`text-white flex list-none justify-around w-full h-20 p-3 bg-linear-to-r from-emerald-600/50 via-green-500/50 to-lime-700/50 `}>
+          <li className='li'> <Home className='li-text' /> <a className='li-text max-md:hidden' href="#inicio">Inicio</a></li>
+          <li className='li'>  <BrainCircuit className='li-text' absoluteStrokeWidth /> <a className='li-text max-md:hidden' href="#projetos">Habilidades e Projetos</a></li>
+          <li className='li'> <GraduationCap className='li-text' absoluteStrokeWidth /> <a className='li-text max-md:hidden' href="#formacao">Formação</a></li>
+          <li className='li'><UserRound className='li-text' absoluteStrokeWidth /> <a className='li-text max-md:hidden' href="#curriculo">Curriculo</a></li>
         </nav>
         <div className='w-full h-1 bg-linear-to-r from-emerald-600 via-green-500 to-lime-700'></div>
       </div>
@@ -64,7 +85,7 @@ function App() {
         <div className="flex max-md:flex-col justify-between max-md:items-center  -translate-y-40">
 
           <TiltedCard
-            imageSrc="https://res.cloudinary.com/drfspq8k5/image/upload/v1775339376/satoru-gojo_r44cy7.png"
+            imageSrc="https://res.cloudinary.com/drfspq8k5/image/upload/v1778013841/caua_gxqp23.jpg"
             altText="Cauã Fialho"
             captionText="Cauã Fialho"
             containerHeight="300px"
@@ -95,16 +116,16 @@ function App() {
               {lorem}
             </p>
           </div>
-          
+
         </div>
         <Projetos setProjetoClose={setProjetoClose} setProjetoOpen={setProjetoOpen} projetoOpen={projetoOpen} />
 
-        <Formacao/>
-        <Curriculo/>
+        <Formacao />
+        <Curriculo />
 
-        
+
       </div>
-      
+
     </main>
   )
 }
