@@ -1,0 +1,79 @@
+
+@import "tailwindcss";
+
+html{
+  background-image: url('./assets/fundo.png');
+}
+
+main{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.oswald {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.li{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #17171796;
+  padding: 0.5rem 0.5rem;
+  border-radius: 0.5rem;
+
+  /*fundo animado*/
+  background-image: linear-gradient(to right, #171717 50%, transparent 50%);
+  background-size: 200% 100%;
+  background-position: right bottom;
+  transition: all 0.4s ease;
+}
+
+
+
+.li-text{
+  transition: all 0.4s ease;
+}
+
+.li:hover{
+
+  background-position: left bottom;
+  transform: scale3d(1.2, 1.2, 1.2);
+}
+
+.li:hover .li-text{
+  color:rgb(64, 209, 76)
+}
+
+/*scrollbar*/
+::-webkit-scrollbar {
+  height: 3px;
+  width:3px;
+}
+
+::-webkit-scrollbar-track {
+  background: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e7e7e7;
+  border-radius: 5px;
+}
+
+
+
+::selection {
+  color: green;
+}
+
+.loading_bar{
+  background-image: linear-gradient(to right, white 50%, #3f3f3f 50%);
+  background-size: 200% 100%;
+  transition: all 0.2s linear;
+}
+
+
